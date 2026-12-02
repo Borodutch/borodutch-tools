@@ -24,6 +24,8 @@ RUN bun --filter @borodutch-tools/backend build
 
 # Runtime: production dependencies only (vite/vitest/postcss/tailwind and their trees stay out of the image)
 FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+# Pull bookworm security fixes the base image doesn't carry yet (libpam CVE-2025-6020, libzstd1)
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 COPY --from=oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY package.json bun.lock ./
