@@ -17,5 +17,5 @@
     "start": "bun --filter @borodutch-tools/backend start",
     "test": "bun --filter @borodutch-tools/frontend test && bun --filter @borodutch-tools/backend test"
   },
-  "packageManager": "bun@1.2.4"
+  "packageManager": "bun@1.3.5"
 }
